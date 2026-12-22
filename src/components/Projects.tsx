@@ -38,7 +38,7 @@ export function Projects() {
             <span className="gradient-text">built</span>
           </h2>
           <p className="max-w-2xl text-lg text-slate-400">
-            A selection of projects from my GitHub — from full-stack web apps to
+            Every public repo on my GitHub — from full-stack web apps to
             experiments in ML and AI. Each card is written from the project&apos;s
             own README, and you can read the whole thing without leaving the page.
           </p>
@@ -75,6 +75,23 @@ export function Projects() {
           {repos.map((repo, i) => (
             <ProjectCard key={repo.id} repo={repo} index={i} featured={repos.length === 1} />
           ))}
+        </div>
+
+        <div className="mt-20">
+          <p className="mb-2 font-mono text-sm text-emerald-400">// systems_&_coursework</p>
+          <h3 className="mb-8 text-2xl font-bold text-white">More from my resume</h3>
+          <div className="grid gap-5 md:grid-cols-2">
+            {SITE.resumeProjects.map((p) => (
+              <article key={p.name} className="glass rounded-2xl border border-white/10 p-6">
+                <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 className="font-mono text-lg font-semibold text-white">{p.name}</h4>
+                  <span className="font-mono text-xs text-slate-500">{p.period}</span>
+                </div>
+                <p className="mb-3 font-mono text-xs text-emerald-400">{p.stack}</p>
+                <p className="text-sm leading-relaxed text-slate-400">{p.description}</p>
+              </article>
+            ))}
+          </div>
         </div>
 
         <motion.div

@@ -22,7 +22,7 @@ export interface GitHubRepo {
   readme?: RepoReadme | null
 }
 
-const REPO_CACHE_KEY = 'github:repos'
+const REPO_CACHE_KEY = 'github:repos:v2'
 
 export function useGitHubRepos() {
   const [repos, setRepos] = useState<GitHubRepo[]>([])
@@ -37,7 +37,6 @@ export function useGitHubRepos() {
         const data = await loadRepoList()
 
         const enriched = data
-          .filter((r) => !isThisSite(r.name) && !r.fork)
           .map((repo) => ({
             ...repo,
             override: PROJECT_OVERRIDES[repo.name],
@@ -76,11 +75,6 @@ export function useGitHubRepos() {
   return { repos, loading, error }
 }
 
-/** This site's own repo shouldn't show up in its own projects list. */
-function isThisSite(name: string) {
-  return name.toLowerCase().replace(/[-_]/g, '').includes('personalsite')
-}
-
 async function loadRepoList(): Promise<GitHubRepo[]> {
   try {
     const cached = sessionStorage.getItem(REPO_CACHE_KEY)
@@ -90,7 +84,7 @@ async function loadRepoList(): Promise<GitHubRepo[]> {
   }
 
   const res = await fetch(
-    `https://api.github.com/users/${SITE.githubUsername}/repos?sort=updated&per_page=12`,
+    `https://api.github.com/users/${SITE.githubUsername}/repos?sort=updated&per_page=100`,
   )
   if (!res.ok) throw new Error('Failed to fetch')
   const data = (await res.json()) as GitHubRepo[]
